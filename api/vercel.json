@@ -1,7 +1,0 @@
-{
-  "functions": {
-    "api/cham.js": {
-      "maxDuration": 30
-    }
-  }
-}
