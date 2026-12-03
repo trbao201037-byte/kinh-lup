@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kính lúp Chi tiết Đắt giá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nen: #f7f4ec;
+    --chu: #2b2b33;
+    --cham: #3949ab;
+    --vang: #fff0a6;
+    --vien: #d9d3c3;
+    --the: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  .khung { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { color: var(--cham); font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { color: var(--cham); font-size: 1.1rem; margin: 24px 0 8px; }
+  .phu { color: #5d5d6b; margin: 0 0 16px; }
+
+  .tac-pham { font-weight: 700; margin: 0 0 8px; }
+  .truyen {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 2;
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .cum { cursor: pointer; border-radius: 4px; padding: 2px 0; }
+  .cum.chon { background: var(--vang); box-shadow: 0 0 0 2px var(--vang); }
+  @media (hover: hover) { .cum:hover { background: #eceefb; } .cum.chon:hover { background: var(--vang); } }
+
+  .dem { font-weight: 700; color: var(--cham); }
+  .the-chon {
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-left: 5px solid var(--vang);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .the-chon q { display: block; font-family: "Noto Serif", Georgia, serif; margin-bottom: 8px; }
+  select {
+    width: 100%;
+    font-size: 1rem;
+    padding: 10px;
+    border: 1px solid var(--vien);
+    border-radius: 8px;
+    background: #fff;
+  }
+  #chon-bai { margin-bottom: 8px; }
+  button {
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+  }
+  .nut-chinh { background: var(--cham); color: #fff; width: 100%; margin-top: 12px; }
+  .nut-chinh:disabled { background: #b8bce0; cursor: not-allowed; }
+  .nut-phu { background: #fff; color: var(--cham); border: 2px solid var(--cham); width: 100%; margin-top: 16px; }
+
+  .diem {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--cham);
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .ket-qua-the {
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .nhan { display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; margin-bottom: 6px; }
+  .nhan.dat-gia { background: var(--vang); color: #5a4a00; }
+  .nhan.co-gia-tri { background: #e3e6f8; color: var(--cham); }
+  .nhan.chi-tiet-nen { background: #ececec; color: #555; }
+  .bo-lo { border-left: 5px solid var(--cham); }
+  .an { display: none; }
+</style>
+</head>
+<body>
+<div class="khung">
+
+  <!-- ===== MÀN HÌNH CHƠI ===== -->
+  <div id="man-choi">
+    <h1>🔍 Kính lúp Chi tiết Đắt giá</h1>
+    <p class="phu">Đọc đoạn trích, bấm chọn đúng 3 cụm chữ mà em cho là chi tiết nghệ thuật "đắt giá" nhất.</p>
+
+    <select id="chon-bai"></select>
+    <p class="tac-pham" id="ten-tac-pham"></p>
+    <div class="truyen" id="truyen"></div>
+
+    <h2>Em đã chọn: <span class="dem" id="dem">0/3</span></h2>
+    <div id="danh-sach-chon"></div>
+
+    <button class="nut-chinh" id="nut-cham" disabled>Nhờ AI chấm</button>
+  </div>
+
+  <!-- ===== MÀN HÌNH KẾT QUẢ ===== -->
+  <div id="man-ket-qua" class="an">
+    <h1>Kết quả</h1>
+    <div class="diem" id="diem"></div>
+    <h2>Từng chi tiết em chọn</h2>
+    <div id="ds-chi-tiet"></div>
+    <h2>Chi tiết đắt giá em bỏ lỡ</h2>
+    <div id="bo-lo"></div>
+    <button class="nut-phu" id="nut-choi-lai">Chơi lại</button>
+  </div>
+
+</div>
+
+<!-- Dữ liệu các bài nằm trong file bai-hoc.js (cùng thư mục với index.html) -->
+<script src="bai-hoc.js"></script>
+<script>
+/* =========================================================
+   PHẦN 1: BỘ NHỚ CỦA TRÒ CHƠI
+   (Dữ liệu các đoạn trích nằm ở file bai-hoc.js)
+   ========================================================= */
+const TOI_DA = 3;
+const cacMucDich = ["Bộc lộ nội tâm nhân vật", "Khắc họa tính cách", "Gợi chủ đề, tư tưởng"];
+
+let doanTrich = [];      // các cụm chữ của bài đang chơi
+let chiTietDangSo = [];  // đáp án của giáo viên cho bài đang chơi
+let vanBan = "";         // toàn bộ đoạn trích dạng chữ liền (gửi cho AI đọc)
+let daChon = [];         // số thứ tự các cụm đang được chọn
+let mucDichDaChon = {};  // ví dụ { 1: "Khắc họa tính cách" }
+
+// Các "ô" trên màn hình mà code cần điều khiển
+const oChonBai = document.getElementById("chon-bai");
+const oTenTacPham = document.getElementById("ten-tac-pham");
+const oTruyen = document.getElementById("truyen");
+const oDem = document.getElementById("dem");
+const oDanhSach = document.getElementById("danh-sach-chon");
+const nutCham = document.getElementById("nut-cham");
+const manChoi = document.getElementById("man-choi");
+const manKetQua = document.getElementById("man-ket-qua");
+
+// Hàm làm "sạch" chữ để không làm hỏng giao diện
+function an(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* =========================================================
+   PHẦN 2: CHỌN BÀI
+   ========================================================= */
+function chonBai(i) {
+  const bai = DANH_SACH_BAI[i];
+  doanTrich = bai.doanTrich;
+  chiTietDangSo = bai.chiTietDangSo;
+  vanBan = doanTrich.map(x => x === "XUONG_DONG" ? "\n" : x).join("");
+  oTenTacPham.textContent = bai.ten + " — " + bai.tacGia;
+  daChon = [];
+  mucDichDaChon = {};
+  capNhat();
+}
+
+oChonBai.addEventListener("change", function (e) {
+  chonBai(Number(e.target.value));
+});
+
+/* =========================================================
+   PHẦN 3: VẼ ĐOẠN TRÍCH LÊN MÀN HÌNH
+   ========================================================= */
+function veTruyen() {
+  oTruyen.innerHTML = doanTrich.map((cum, i) => {
+    if (cum === "XUONG_DONG") return "<br><br>";
+    const dangChon = daChon.includes(i) ? " chon" : "";
+    return `<span class="cum${dangChon}" data-i="${i}">${an(cum)}</span>`;
+  }).join("");
+}
+
+// Khi học sinh bấm vào một cụm
+oTruyen.addEventListener("click", function (e) {
+  const cum = e.target.closest(".cum");
+  if (!cum) return;
+  const i = Number(cum.dataset.i);
+
+  if (daChon.includes(i)) {
+    // đang chọn thì bỏ chọn
+    daChon = daChon.filter(x => x !== i);
+    delete mucDichDaChon[i];
+  } else {
+    if (daChon.length >= TOI_DA) {
+      alert("Em chỉ được chọn 3 cụm. Hãy bỏ một cụm trước khi chọn cụm khác nhé.");
+      return;
+    }
+    daChon.push(i);
+  }
+  capNhat();
+});
+
+/* =========================================================
+   PHẦN 4: HIỆN Ô CHỌN MỤC ĐÍCH CHO TỪNG CỤM
+   ========================================================= */
+function veDanhSachChon() {
+  const thuTu = [...daChon].sort((a, b) => a - b);
+  oDanhSach.innerHTML = thuTu.map(i => {
+    const luaChon = cacMucDich.map(m =>
+      `<option value="${an(m)}" ${mucDichDaChon[i] === m ? "selected" : ""}>${an(m)}</option>`
+    ).join("");
+    return `
+      <div class="the-chon">
+        <q>${an(doanTrich[i].trim())}</q>
+        <select data-i="${i}">
+          <option value="">— Chọn mục đích của chi tiết này —</option>
+          ${luaChon}
+        </select>
+      </div>`;
+  }).join("");
+}
+
+// Khi học sinh chọn mục đích trong ô
+oDanhSach.addEventListener("change", function (e) {
+  if (e.target.tagName !== "SELECT") return;
+  const i = Number(e.target.dataset.i);
+  if (e.target.value) mucDichDaChon[i] = e.target.value;
+  else delete mucDichDaChon[i];
+  kiemTraNut();
+});
+
+function kiemTraNut() {
+  const duCum = daChon.length === TOI_DA;
+  const duMucDich = daChon.every(i => mucDichDaChon[i]);
+  nutCham.disabled = !(duCum && duMucDich);
+}
+
+function capNhat() {
+  veTruyen();
+  veDanhSachChon();
+  oDem.textContent = daChon.length + "/" + TOI_DA;
+  kiemTraNut();
+}
+
+/* =========================================================
+   PHẦN 5: GỬI BÀI CHO AI CHẤM
+   ========================================================= */
+nutCham.addEventListener("click", async function () {
+  nutCham.disabled = true;
+  nutCham.textContent = "Đang chấm...";
+
+  // Gói bài làm của học sinh: mỗi mục gồm cụm chữ và mục đích đã chọn
+  const baiLam = [...daChon].sort((a, b) => a - b).map(i => ({
+    cum: doanTrich[i].trim(),
+    mucDich: mucDichDaChon[i]
+  }));
+
+  try {
+    const phanHoi = await fetch("/api/cham", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ doanTrich: vanBan, chiTietDangSo, baiLam })
+    });
+    const kq = await phanHoi.json();
+
+    if (kq.loi) {
+      alert("Hệ thống đang bận, đợi một chút rồi bấm lại nhé.");
+    } else {
+      hienKetQua(kq);
+    }
+  } catch (loi) {
+    alert("Có lỗi, thử lại nhé.");
+  } finally {
+    nutCham.textContent = "Nhờ AI chấm";
+    kiemTraNut();
+  }
+});
+
+/* =========================================================
+   PHẦN 6: HIỆN KẾT QUẢ
+   ========================================================= */
+function hienKetQua(kq) {
+  document.getElementById("diem").textContent = (kq.diem ?? 0) + " / 12 điểm";
+
+  const lopNhan = { "Đắt giá": "dat-gia", "Có giá trị": "co-gia-tri", "Chi tiết nền": "chi-tiet-nen" };
+  document.getElementById("ds-chi-tiet").innerHTML = (kq.chiTiet || []).map(c => `
+    <div class="ket-qua-the">
+      <span class="nhan ${lopNhan[c.mucDo] || "chi-tiet-nen"}">${an(c.mucDo)}</span>
+      <div><b>“${an(c.cum)}”</b></div>
+      <div>${an(c.giaiThich)}</div>
+    </div>`).join("");
+
+  const boLo = kq.boLo;
+  document.getElementById("bo-lo").innerHTML = (boLo && boLo.cum)
+    ? `<div class="ket-qua-the bo-lo"><div><b>“${an(boLo.cum)}”</b></div><div>${an(boLo.giaiThich)}</div></div>`
+    : `<div class="ket-qua-the">Em không bỏ lỡ chi tiết đắt giá nào. Rất tốt!</div>`;
+
+  manChoi.classList.add("an");
+  manKetQua.classList.remove("an");
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   PHẦN 7: CHƠI LẠI
+   ========================================================= */
+document.getElementById("nut-choi-lai").addEventListener("click", function () {
+  daChon = [];
+  mucDichDaChon = {};
+  manKetQua.classList.add("an");
+  manChoi.classList.remove("an");
+  capNhat();
+  window.scrollTo(0, 0);
+});
+
+/* =========================================================
+   PHẦN 8: KHỞI ĐỘNG
+   ========================================================= */
+if (typeof DANH_SACH_BAI === "undefined" || DANH_SACH_BAI.length === 0) {
+  oTruyen.textContent = "Chưa tải được dữ liệu bài. Hãy kiểm tra file bai-hoc.js nằm cùng thư mục với index.html.";
+} else {
+  oChonBai.innerHTML = DANH_SACH_BAI.map((b, i) =>
+    `<option value="${i}">${an(b.ten)} (${an(b.tacGia)})</option>`
+  ).join("");
+  chonBai(0);
+}
+</script>
+</body>
+</html>
