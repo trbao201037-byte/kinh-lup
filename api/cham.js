@@ -24,36 +24,52 @@ Viết lời giải thích ngắn gọn (1-2 câu mỗi chi tiết), bằng ti�
 Trả về JSON đúng dạng:
 {"diem": số, "chiTiet": [{"cum": "...", "mucDo": "Đắt giá|Có giá trị|Chi tiết nền", "giaiThich": "..."}], "boLo": {"cum": "...", "giaiThich": "..."}}`;
 
-  try {
-    const MODEL = "gemini-3.5-flash"; // đổi nếu Google đổi tên mô hình
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY,
-        },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.3,
+  // Danh sách mô hình thử lần lượt. Nếu cái đầu quá tải thì chuyển sang cái sau.
+  // Tên mô hình có thể đổi theo thời gian: kiểm tra trên aistudio.google.com
+  const DANH_SACH_MO_HINH = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
+
+  let loiCuoi = "Không chấm được, thử lại nhé.";
+
+  for (const MODEL of DANH_SACH_MO_HINH) {
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY,
           },
-        }),
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.3,
+            },
+          }),
+        }
+      );
+
+      const data = await r.json();
+
+      if (r.ok) {
+        const text = data.candidates[0].content.parts[0].text
+          .replace(/```json|```/g, "")
+          .trim();
+        return res.status(200).json(JSON.parse(text));
       }
-    );
 
-    const data = await r.json();
-    if (!r.ok) {
-      return res.status(502).json({ loi: data.error?.message || "Lỗi từ Gemini" });
+      console.error("Gemini báo lỗi với", MODEL, ":", r.status, JSON.stringify(data));
+      loiCuoi = data.error?.message || "Lỗi từ Gemini";
+
+      // Quá tải (503), hết lượt (429), lỗi máy chủ (500) hoặc mô hình không có (404):
+      // thử mô hình tiếp theo. Các lỗi khác (ví dụ khóa sai) thì dừng luôn.
+      if (![503, 429, 500, 404].includes(r.status)) break;
+    } catch (e) {
+      console.error("Lỗi trong cham.js với", MODEL, ":", e);
+      loiCuoi = "Không chấm được, thử lại nhé.";
     }
-
-    const text = data.candidates[0].content.parts[0].text
-      .replace(/```json|```/g, "")
-      .trim();
-    res.status(200).json(JSON.parse(text));
-  } catch (e) {
-    res.status(500).json({ loi: "Không chấm được, thử lại nhé." });
   }
+
+  return res.status(502).json({ loi: loiCuoi });
 }
