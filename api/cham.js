@@ -26,7 +26,7 @@ Trả về JSON đúng dạng:
 
   // Danh sách mô hình thử lần lượt. Nếu cái đầu quá tải thì chuyển sang cái sau.
   // Tên mô hình có thể đổi theo thời gian: kiểm tra trên aistudio.google.com
-  const DANH_SACH_MO_HINH = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
+  const DANH_SACH_MO_HINH = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"];
 
   let loiCuoi = "Không chấm được, thử lại nhé.";
 
