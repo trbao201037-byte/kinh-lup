@@ -30,7 +30,12 @@ Trả về JSON đúng dạng:
 
   let loiCuoi = "Không chấm được, thử lại nhé.";
 
-  for (const MODEL of DANH_SACH_MO_HINH) {
+  const CAC_LUOT = [...DANH_SACH_MO_HINH, ...DANH_SACH_MO_HINH];
+  for (let lan = 0; lan < CAC_LUOT.length; lan++) {
+    const MODEL = CAC_LUOT[lan];
+    if (lan === DANH_SACH_MO_HINH.length) {
+      await new Promise(r => setTimeout(r, 2000)); // nghỉ 2 giây trước lượt thử thứ hai
+    }
     try {
       const r = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
