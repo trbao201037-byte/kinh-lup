@@ -25,7 +25,7 @@ Trả về JSON đúng dạng:
 {"diem": số, "chiTiet": [{"cum": "...", "mucDo": "Đắt giá|Có giá trị|Chi tiết nền", "giaiThich": "..."}], "boLo": {"cum": "...", "giaiThich": "..."}}`;
 
   try {
-    const MODEL = "gemini-2.5-flash"; // đổi nếu Google đổi tên mô hình
+    const MODEL = "gemini-3.5-flash"; // đổi nếu Google đổi tên mô hình
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
