@@ -69,7 +69,7 @@ const DANH_SACH_BAI = [
         lyDo: "Hơi ấm của chiếc áo làm dịu cả cái lạnh, gợi thông điệp tình thương làm ấm lòng người." }
     ]
   },
-  const DANH_SACH_BAI = [
+  
   {
     ten: "Lặng lẽ Sa Pa",
     tacGia: "Nguyễn Thành Long",
