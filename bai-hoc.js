@@ -68,6 +68,288 @@ const DANH_SACH_BAI = [
         mucDich: "Gợi chủ đề, tư tưởng",
         lyDo: "Hơi ấm của chiếc áo làm dịu cả cái lạnh, gợi thông điệp tình thương làm ấm lòng người." }
     ]
-  }
+  },
+  const DANH_SACH_BAI = [
+  {
+    ten: "Lặng lẽ Sa Pa",
+    tacGia: "Nguyễn Thành Long",
+    doanTrich: [
+      "Hồi chưa vào nghề, những đêm bầu trời đen kịt, ",
+      "nhìn kỹ mới thấy một ngôi sao xa, ",
+      "cháu cũng nghĩ ngay ngôi sao kia lẻ loi một mình. ",
+      "Bây giờ làm nghề này cháu không nghĩ như vậy nữa. ",
+      "Vả, khi ta làm việc, ta với công việc là đôi, ",
+      "sao gọi là một được? ",
+      "Huống chi việc của cháu gắn liền với việc của bao anh em, đồng chí dưới kia. ",
+      "Công việc của cháu gian khổ thế đấy, ",
+      "chứ cất nó đi, cháu buồn đến chết mất. ",
+      "XUONG_DONG",
+      "Còn người thì ai mà chả 'thèm' hở bác? ",
+      "Mình sinh ra là gì, mình đẻ ở đâu, mình vì ai mà làm việc? ",
+      "Đấy, cháu tự nói với cháu thế đấy. ",
+      "Bác lái xe đi, về Lai Châu cứ đến đây dừng lại một lát. ",
+      "Không vào giờ 'ốp' là cháu chạy xuống chơi, lâu thành lệ. ",
+      "Cháu bỗng dưng tự hỏi: cái nhớ xe, nhớ người ấy thật ra là cái gì vậy? ",
+      "Nếu là nỗi nhớ phồn hoa đô hội thì xoàng. ",
+      "Cháu ở liền trong trạm hàng tháng. ",
+      "Bác lái xe bao lần dừng, bóp còi toe toe, mặc, cháu gan lì nhất định không xuống. ",
+      "Ấy thế là một hôm, bác lái phải thân hành lên trạm cháu. ",
+      "Cháu nói: 'Đấy, bác cũng chẳng 'thèm' người là gì?'"
+    ],
+    chiTietDangSo: [
+      {
+        cum: "khi ta làm việc, ta với công việc là đôi,",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Quan niệm coi công việc như bạn đồng hành cho thấy anh tìm thấy ý nghĩa sống trong lao động thầm lặng."
+      },
+      {
+        cum: "Huống chi việc của cháu gắn liền với việc của bao anh em, đồng chí dưới kia.",
+        mucDich: "Gợi chủ đề, tư tưởng",
+        lyDo: "Đặt công việc cá nhân trong mạch nối cộng đồng, làm nổi bật vẻ đẹp cống hiến không phô trương."
+      },
+      {
+        cum: "chứ cất nó đi, cháu buồn đến chết mất.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Cách nói mộc mạc mà dứt khoát cho thấy lao động là điểm tựa tinh thần giúp anh vượt qua cô quạnh."
+      },
+      {
+        cum: "Nếu là nỗi nhớ phồn hoa đô hội thì xoàng.",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Sự tự vấn tỉnh táo cho thấy anh không chạy theo hào nhoáng mà giữ vững lý tưởng đã chọn."
+      },
+      {
+        cum: "Cháu gan lì nhất định không xuống.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Chi tiết tự thử thách mình làm nổi bật bản lĩnh tự chủ đằng sau nỗi 'thèm người' rất thật."
+      }
+    ]
+  },
 
+  {
+    ten: "Chiếc thuyền ngoài xa",
+    tacGia: "Nguyễn Minh Châu",
+    doanTrich: [
+      "Mụ đưa mắt nhìn suốt lượt tất cả mọi người đang đứng vây quanh mình, ",
+      "rồi dừng lại ở Đẩu. ",
+      "Cái nhìn của người đàn bà không hề có vẻ van xin, ",
+      "chỉ thấy một nỗi nhẫn nhục đã quen thuộc từ lâu. ",
+      "XUONG_DONG",
+      "Các chú đâu phải là người làm ăn... ",
+      "cho nên các chú đâu có hiểu được cái việc của các người làm ăn lam lũ, khó nhọc... ",
+      "Đám đàn bà hàng chài ở thuyền chúng tôi cần phải có người đàn ông để chèo chống khi phong ba, ",
+      "để cùng làm ăn nuôi nấng đặng một sắp con nhà nào cũng trên dưới chục đứa. ",
+      "Ông trời sinh ra người đàn bà là để đẻ con, rồi nuôi con cho đến khi khôn lớn, ",
+      "cho nên phải gánh lấy cái khổ. ",
+      "Đàn bà ở thuyền chúng tôi phải sống cho con chứ không thể sống cho mình như ở trên đất được! ",
+      "Mong các chú cách mạng thông cảm cho, ",
+      "đám đàn bà hàng chài trên thuyền chúng tôi không thể bỏ được. ",
+      "Vả lại, ở trên chiếc thuyền cũng có lúc vợ chồng con cái chúng tôi sống hòa thuận, vui vẻ. ",
+      "Cả đời tôi, vui nhất là lúc ngồi nhìn đàn con tôi chúng nó được ăn no..."
+    ],
+    chiTietDangSo: [
+      {
+        cum: "chỉ thấy một nỗi nhẫn nhục đã quen thuộc từ lâu.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Ánh nhìn không van xin cho thấy bi kịch đã ngấm sâu thành nếp chịu đựng chứ không phải sự yếu đuối nhất thời."
+      },
+      {
+        cum: "cho nên các chú đâu có hiểu được cái việc của các người làm ăn lam lũ, khó nhọc...",
+        mucDich: "Gợi chủ đề, tư tưởng",
+        lyDo: "Vạch ra khoảng cách giữa thiện chí lý thuyết và đời sống mưu sinh khắc nghiệt."
+      },
+      {
+        cum: "cần phải có người đàn ông để chèo chống khi phong ba,",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Lý lẽ thực tế cho thấy người đàn bà hiểu rõ quy luật khắc nghiệt của biển cả hơn ai hết."
+      },
+      {
+        cum: "Đàn bà ở thuyền chúng tôi phải sống cho con chứ không thể sống cho mình như ở trên đất được!",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Tình mẫu tử đặt lên trên thân phận cá nhân, lý giải nghịch lý từ chối ly hôn."
+      },
+      {
+        cum: "vui nhất là lúc ngồi nhìn đàn con tôi chúng nó được ăn no...",
+        mucDich: "Gợi chủ đề, tư tưởng",
+        lyDo: "Niềm vui nhỏ bé giữa nghèo đói và bạo lực khiến cái nhìn về con người trở nên đa chiều, xót xa."
+      }
+    ]
+  },
+
+  {
+    ten: "Chí Phèo",
+    tacGia: "Nam Cao",
+    doanTrich: [
+      "Hắn nhìn bát cháo bốc khói mà bâng khuâng. ",
+      "Thị Nở thì chỉ nhìn trộm hắn, rồi lại toe tot cười. ",
+      "Trông thị thế mà có duyên. ",
+      "Tình yêu làm cho có duyên. ",
+      "Hắn thấy vừa vui lại vừa buồn. ",
+      "Và một cái gì nữa giống như là ăn năn. ",
+      "Người ta hay hối hận về tội ác khi không đủ sức mà ác nữa. ",
+      "Thị Nở giục hắn ăn nóng. ",
+      "Hắn cầm lấy bát cháo đưa lên mồm. ",
+      "Trời ơi cháo mới thơm làm sao! ",
+      "Chỉ khói xông vào mũi cũng đủ làm người nhẹ nhõm. ",
+      "XUONG_DONG",
+      "Hắn tự nhiên thấy mắt hình như ươn ướt. ",
+      "Bởi vì lần này là lần thứ nhất hắn được một người đàn bà cho. ",
+      "Xưa nay, nào hắn có thấy ai tự nhiên cho cái gì. ",
+      "Hắn vẫn phải dọa nạt hay là giật cướp. ",
+      "Hắn phải làm cho người ta sợ. ",
+      "Hắn nhìn bát cháo, nghĩ ngợi rồi lại ăn, ",
+      "hình như chưa bao giờ hắn được ăn một bữa ngon đến thế."
+    ],
+    chiTietDangSo: [
+      {
+        cum: "Hắn nhìn bát cháo bốc khói mà bâng khuâng.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Bát cháo hành bình dị đánh thức cảm xúc người ở kẻ vốn quen sống bằng men rượu và cơn say."
+      },
+      {
+        cum: "Hắn thấy vừa vui lại vừa buồn.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Vui vì được chăm sóc, buồn vì nhận ra quãng đời trượt dài đã qua."
+      },
+      {
+        cum: "Và một cái gì nữa giống như là ăn năn.",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Mầm lương thiện chưa chết hẳn, chỉ cần hơi ấm tình người là trỗi dậy."
+      },
+      {
+        cum: "Hắn tự nhiên thấy mắt hình như ươn ướt.",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Nước mắt hiếm hoi đánh dấu khoảnh khắc Chí Phèo chạm lại phần người."
+      },
+      {
+        cum: "Bởi vì lần này là lần thứ nhất hắn được một người đàn bà cho.",
+        mucDich: "Gợi chủ đề, tư tưởng",
+        lyDo: "Tố cáo môi trường tước đoạt tình thương, biến con người thành kẻ phải giật cướp mới tồn tại."
+      }
+    ]
+  },
+
+  {
+    ten: "Làng",
+    tacGia: "Kim Lân",
+    doanTrich: [
+      "Cổ ông lão nghẹn ắng hẳn lại, ",
+      "da mặt tê rân rân. ",
+      "Ông lão lặng đi, tưởng như đến không thở được. ",
+      "Một lúc lâu ông mới rặn è è, nuốt một cái gì vướng ở cổ, ",
+      "ông cất tiếng hỏi, giọng lạc hẳn đi: ",
+      "Liệu có thật không hở bác? Hay là chỉ lại... ",
+      "XUONG_DONG",
+      "Về đến nhà, ông Hai nằm vật ra giường, ",
+      "mấy đứa trẻ thấy bố hôm nay có vẻ khác, len lét đưa nhau ra đầu nhà chơi sậm chơi sụi với nhau. ",
+      "Nhìn lũ con, tủi thân, nước mắt ông lão cứ giàn ra. ",
+      "Chúng nó cũng là trẻ con làng Việt gian đấy ư? ",
+      "Chúng nó cũng bị người ta rẻ rúng hắt hủi đấy ư? ",
+      "Khốn nạn, bằng ấy tuổi đầu... ",
+      "Ông Hai nắm chặt hai tay lại mà rít lên: ",
+      "Chúng bay ăn miếng cơm hay miếng gì vào mồm mà đi làm cái giống Việt gian bán nước để nhục nhã thế này."
+    ],
+    chiTietDangSo: [
+      {
+        cum: "Cổ ông lão nghẹn ắng hẳn lại,",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Phản ứng cơ thể tức thì cho thấy tin dữ đánh thẳng vào niềm tự hào sâu nhất của ông."
+      },
+      {
+        cum: "ông cất tiếng hỏi, giọng lạc hẳn đi:",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Ông vừa hoảng hốt vừa níu lấy tia hy vọng mong manh rằng tin ấy chỉ là đồn nhảm."
+      },
+      {
+        cum: "Nhìn lũ con, tủi thân, nước mắt ông lão cứ giàn ra.",
+        mucDich: "Khắc họa tính cách",
+        lyDo: "Nỗi nhục không dừng ở bản thân mà đè nặng lên tương lai con trẻ, cho thấy ông coi trọng danh dự."
+      },
+      {
+        cum: "Chúng nó cũng là trẻ con làng Việt gian đấy ư?",
+        mucDich: "Bộc lộ nội tâm nhân vật",
+        lyDo: "Câu hỏi tự vấn xoáy sâu bi kịch bị gắn mác phản bội dù chẳng làm gì sai."
+      },
+      {
+        cum: "Ông Hai nắm chặt hai tay lại mà rít lên:",
+        mucDich: "Gợi chủ đề, tư tưởng",
+        lyDo: "Cơn giận dữ chuẩn bị cho lựa chọn dứt khoát: yêu làng nhưng phải đặt Tổ quốc lên trên."
+      }
+    ]
+  },
+
+  {
+    ten: "Bến quê",
+    tacGia: "Nguyễn Minh Châu",
+    doanTrich: [
+      "Nhĩ chợt nhớ ngày mới cưới, ",
+      "Liên cũng mặc tấm áo vá như thế. ",
+      "Suốt đời Nhĩ đã từng đi tới không sót một xó xỉnh nào trên trái đất, ",
+      "đây là một chân trời gần gũi, ",
+      "mà lại xa lắc vì chưa hề bao giờ đi đến — ",
+      "cái bờ bên kia sông Hồng ngay trước cửa sổ nhà mình. ",
+      "XUONG_DONG",
+      "Nhĩ đã tìm thấy được nơi nương tựa là gia đình trong những ngày này. ",
+      "Những ngón tay gầy guộc của Nhĩ đang vuốt ve trên cái vai gầy của vợ. ",
+      "Cả đời anh chưa từng để ý thấy những ngón tay của Liên ",
+      "giờ đã thô ráp và đầy những vết chai. ",
+      "Bên kia sông, bãi bồi vẫn phô ra cái màu vàng thau xen với màu xanh non — ",
+      "những màu sắc thân thuộc quá như da thịt, hơi thở của đất màu mỡ. ",
+      "Vậy mà phải nằm liệt trên giường bệnh, ",
+      "Nhĩ mới đủ lặng để nhìn cho thấu."
+],
+chiTietDangSo: [
+{
+cum: "Liên cũng mặc tấm áo vá như thế.",
+mucDich: "Khắc họa tính cách",
+lyDo: "Chi tiết đời thường gợi sự tảo tần bền bỉ của người vợ và sự vô tâm trước đây của Nhĩ."
+},
+{
+cum: "đây là một chân trời gần gũi,",
+mucDich: "Gợi chủ đề, tư tưởng",
+lyDo: "Bãi bồi ngay trước mắt trở thành biểu tượng cho những giá trị bền vững bị bỏ quên."
+},
+{
+cum: "mà lại xa lắc vì chưa hề bao giờ đi đến —",
+mucDich: "Gợi chủ đề, tư tưởng",
+lyDo: "Nghịch lý gần mà xa phơi bày bi kịch nhận ra điều quý giá khi sức lực đã cạn."
+},
+{
+cum: "giờ đã thô ráp và đầy những vết chai.",
+mucDich: "Bộc lộ nội tâm nhân vật",
+lyDo: "Sự quan sát muộn màng chứa đầy biết ơn xen lẫn day dứt."
+},
+{
+  cum: "Nhĩ mới đủ lặng để nhìn cho thấu.",
+mucDich: "Gợi chủ đề, tư tưởng",
+lyDo: "Con người thường phải dừng lại mới nhận ra chiều sâu của những điều bình dị."
+}
+]
+},
+{
+ten: "Những ngôi sao xa xôi",
+tacGia: "Lê Minh Khuê",
+doanTrich: [
+"Tôi đến gần quả bom... Tôi sẽ không đi khom.",
+"Quả bom nằm lạnh lùng trên một bụi cây khô... Vỏ quả bom nóng. Một dấu hiệu chẳng lành."
+],
+chiTietDangSo: [
+{
+cum: "Tôi sẽ không đi khom.",
+mucDich: "Khắc họa tính cách",
+lyDo: "Lòng tự trọng của cô gái trẻ biến nỗi sợ thành dáng đi thẳng đầy kiêu hãnh."
+},
+{
+cum: "Một tiếng động sắc đến gai người, cứa vào da thịt tôi.",
+mucDich: "Bộc lộ nội tâm nhân vật",
+lyDo: "Cảm giác rợn người chứng tỏ Phương Định không liều lĩnh vô cảm mà vẫn biết sợ rất thật."
+},
+{
+cum: "Vỏ quả bom nóng.",
+mucDich: "Khắc họa tính cách",
+lyDo: "Giữa ranh giới sống chết, cô vẫn giữ đầu óc quan sát tỉnh táo để phán đoán nguy cơ."
+}
+]
+}
 ];
+
+  
