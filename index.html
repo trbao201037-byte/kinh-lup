@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kính lúp Chi tiết Đắt giá</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
       :root {
       --nen: #f7f3e9;
@@ -70,7 +70,7 @@
     cursor: pointer;
   }
   .nut-chinh { background: var(--cham); color: #fff; width: 100%; margin-top: 12px; }
-  .nut-chinh:disabled { background: #b8bce0; cursor: not-allowed; }
+  .nut-chinh:disabled { background: #d6b8b8; color: #fffdf7; cursor: not-allowed; opacity: 0.85; }
   .nut-phu { background: #fff; color: var(--cham); border: 2px solid var(--cham); width: 100%; margin-top: 16px; }
 
   .diem {
@@ -96,6 +96,25 @@
   .nhan.chi-tiet-nen { background: #ececec; color: #555; }
   .bo-lo { border-left: 5px solid var(--cham); }
   .an { display: none; }
+            h1 {
+        font-family: 'Playfair Display', 'Noto Serif', serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 800;
+      }
+      select {
+        background-color: var(--the);
+        color: var(--cham);
+        border: 1.5px solid var(--vien);
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 14px;
+      }
+      .nut-chinh {
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+      }
 </style>
 </head>
 <body>
@@ -113,7 +132,7 @@
     <h2>Em đã chọn: <span class="dem" id="dem">0/3</span></h2>
     <div id="danh-sach-chon"></div>
 
-    <button class="nut-chinh" id="nut-cham" disabled>Nhờ AI chấm</button>
+    <button class="nut-chinh" id="nut-cham" disabled>CHẤM ĐIỂM</button>
   </div>
 
   <!-- ===== MÀN HÌNH KẾT QUẢ ===== -->
@@ -280,7 +299,7 @@ nutCham.addEventListener("click", async function () {
   } catch (loi) {
     alert("Có lỗi, thử lại nhé.");
   } finally {
-    nutCham.textContent = "Nhờ AI chấm";
+    nutCham.textContent = "CHẤM ĐIỂM";
     kiemTraNut();
   }
 });
