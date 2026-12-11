@@ -128,6 +128,57 @@
         letter-spacing: 0.05em;
         font-weight: 700;
       }
+            /* Ẩn khung xám mặc định và tạo menu chọn tác phẩm đồng bộ tông Bảo tàng */
+      #chon-bai { display: none; }
+      .menu-tac-pham { position: relative; margin-bottom: 16px; }
+      .nut-mo-menu {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--the);
+        color: var(--cham);
+        border: 1.5px solid var(--vien);
+        border-radius: 10px;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 6px rgba(139, 30, 30, 0.06);
+        transition: all 0.2s ease;
+      }
+      .nut-mo-menu:hover { border-color: var(--cham); }
+      .danh-sach-bai {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        background: #fffdf7;
+        border: 1.5px solid var(--vien);
+        border-radius: 10px;
+        box-shadow: 0 12px 28px rgba(59, 47, 47, 0.16);
+        z-index: 50;
+        overflow: hidden;
+        max-height: 290px;
+        overflow-y: auto;
+      }
+      .muc-bai {
+        padding: 11px 16px;
+        font-size: 0.92rem;
+        color: var(--chu);
+        cursor: pointer;
+        border-bottom: 1px solid #f2e8e8;
+        transition: background 0.15s ease;
+      }
+      .muc-bai:last-child { border-bottom: none; }
+      .muc-bai:hover { background: #fdf3f3; color: var(--cham); }
+      .muc-bai.dang-chon {
+        background: var(--cham);
+        color: #fffdf7;
+        font-weight: 600;
+      }
 </style>
 </head>
 <body>
@@ -365,5 +416,47 @@ if (typeof DANH_SACH_BAI === "undefined" || DANH_SACH_BAI.length === 0) {
   chonBai(0);
 }
 </script>
+          <script>
+      setTimeout(() => {
+        const selectGoc = document.getElementById('chon-bai');
+        if (!selectGoc || !selectGoc.options.length) return;
+
+        const bocMenu = document.createElement('div');
+        bocMenu.className = 'menu-tac-pham';
+
+        const nutChon = document.createElement('button');
+        nutChon.type = 'button';
+        nutChon.className = 'nut-mo-menu';
+        nutChon.innerHTML = `<span>${selectGoc.options[selectGoc.selectedIndex].text}</span><span>▾</span>`;
+
+        const danhSach = document.createElement('div');
+        danhSach.className = 'danh-sach-bai an';
+
+        Array.from(selectGoc.options).forEach((opt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'muc-bai' + (idx === selectGoc.selectedIndex ? ' dang-chon' : '');
+          item.textContent = opt.text;
+          item.onclick = () => {
+            selectGoc.selectedIndex = idx;
+            selectGoc.dispatchEvent(new Event('change'));
+            nutChon.innerHTML = `<span>${opt.text}</span><span>▾</span>`;
+            danhSach.querySelectorAll('.muc-bai').forEach(el => el.classList.remove('dang-chon'));
+            item.classList.add('dang-chon');
+            danhSach.classList.add('an');
+          };
+          danhSach.appendChild(item);
+        });
+
+        nutChon.onclick = (e) => {
+          e.stopPropagation();
+          danhSach.classList.toggle('an');
+        };
+        document.addEventListener('click', () => danhSach.classList.add('an'));
+
+        bocMenu.appendChild(nutChon);
+        bocMenu.appendChild(danhSach);
+        selectGoc.parentNode.insertBefore(bocMenu, selectGoc);
+      }, 150);
+    </script>
 </body>
 </html>
